@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>💖 Happy Birthday Lina 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #ffe6f0, #ffd1e8);
+      font-family: 'Comic Sans MS', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .card {
+      background: #fff0f5;
+      border: 3px dashed #ff99cc;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 0 20px #ffa6c9;
+      max-width: 500px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h1 {
+      color: #ff4d94;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #d63384;
+      font-size: 1.2em;
+      line-height: 1.6em;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 24px;
+      top: -50px;
+      animation: floatDown linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes floatDown {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .open-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #ff99cc;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .open-btn:hover {
+      background: #ff66a3;
+    }
+
+    .letter {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .music-control {
+      margin-top: 15px;
+    }
+
+    .music-control button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #ffd1dc;
+      border: none;
+      color: #b30059;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .music-control button:hover {
+      background: #ffb3c6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 Background Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="박재범 (Jay Park) - Yesterday Official Music Video (ENKOJPCN).mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- 💌 Card -->
+  <div class="card">
+    <h1>Happy Birthday Lina! 🎀</h1>
+    <button class="open-btn" onclick="openLetter()">Open Your Birthday Letter 💌</button>
+    <div class="letter" id="letter">
+      <p>
+        Dearest Lina, 💖<br><br>
+        Today is your special day — a day to celebrate the magic you bring to the world just by being you. 🌸  
+        May your smile shine as bright as the stars and your heart be full of warmth, love, and endless joy.  
+        You are truly a flower in life’s beautiful garden.  
+        <br><br>
+        Happy Birthday, sweet Lina! 💐🎂✨<br>
+        With love and sparkles, always. 💕
+      </p>
+    </div>
+
+    <!-- 🔊 Music Button -->
+    <div class="music-control">
+      <button onclick="toggleMusic()">🔊 Mute / Unmute</button>
+    </div>
+  </div>
+
+  <!-- ✨ Floating Hearts & Flowers -->
+  <script>
+    const music = document.getElementById("bg-music");
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+    function openLetter() {
+      document.getElementById("letter").style.display = "block";
+      for (let i = 0; i < 30; i++) {
+        createFloatingSymbol();
+      }
+    }
+
+    function createFloatingSymbol() {
+      const symbols = ['💖','🌸','💕','💐','🌷'];
+      const el = document.createElement('div');
+      el.classList.add('floating');
+      el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }
+  </script>
+
+</body>
+</html>
